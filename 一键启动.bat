@@ -1,5 +1,4 @@
 @echo off
-chcp 65001 >nul
 title YC LEE Architect - Start
 echo Starting database...
 call docker compose up -d

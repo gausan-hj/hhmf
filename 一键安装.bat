@@ -1,11 +1,9 @@
 @echo off
-chcp 65001 >nul
 title YC LEE Architect - Setup
 echo ============================================
 echo   YC LEE Architect - One-time Setup
 echo ============================================
 echo.
-
 echo [1/5] Installing dependencies...
 call pnpm install
 if errorlevel 1 (
@@ -13,7 +11,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-
 echo [2/5] Starting database (Docker)...
 call docker compose up -d
 if errorlevel 1 (
@@ -22,7 +19,6 @@ if errorlevel 1 (
   exit /b 1
 )
 timeout /t 3 /nobreak >nul
-
 echo [3/5] Setting up database...
 if exist backup.sql (
   echo   Found backup.sql - restoring your data...
@@ -37,16 +33,13 @@ if exist backup.sql (
   call pnpm db:migrate
   call pnpm db:seed
 )
-
 echo [4/5] Generating database client...
 call pnpm db:generate
-
 echo [5/5] Building...
 call pnpm --filter api build
 call pnpm --filter web build
-
 echo.
 echo ============================================
-echo   DONE! Now double-click "一键启动.bat"
+echo   DONE! Now double-click the START script.
 echo ============================================
 pause
